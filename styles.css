@@ -1,0 +1,615 @@
+:root {
+    --rose: #D4879C;
+    --rose-light: #F0C4D0;
+    --blush: #FADFE0;
+    --cream: #FFFBF7;
+    --peach: #FFE5E0;
+    --text: #5D4E4E;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(165deg, var(--blush) 0%, var(--cream) 40%, var(--peach) 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    color: var(--text);
+}
+
+/* === FLORES GERBERAS MÁS VISIBLES === */
+.flowers-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.gerbera {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    opacity: 0.25;
+    filter: blur(0.5px);
+}
+
+.gerbera::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(255, 182, 193, 0.8), transparent 70%),
+        radial-gradient(circle at 70% 70%, rgba(255, 160, 180, 0.6), transparent 70%),
+        radial-gradient(circle, var(--rose) 15%, var(--rose-light) 40%, transparent 75%);
+    clip-path: polygon(
+        50% 50%,
+        65% 15%, 75% 8%, 85% 15%, 92% 30%,
+        92% 50%,
+        85% 70%, 75% 85%, 65% 92%, 50% 92%,
+        35% 92%, 25% 85%, 15% 70%, 8% 50%,
+        8% 30%, 15% 15%, 25% 8%, 35% 15%
+    );
+    animation: gentleFloat 25s ease-in-out infinite;
+}
+
+.gerbera::after {
+    content: '';
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(circle, #F9E79F 0%, #F4D03F 50%, #D4A829 100%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(8px, -12px) rotate(3deg); }
+    50% { transform: translate(-5px, 5px) rotate(-2deg); }
+    75% { transform: translate(10px, -8px) rotate(2deg); }
+}
+
+.gerbera-1 { 
+    top: 8%; 
+    left: 5%; 
+    animation-delay: 0s;
+    transform: rotate(25deg);
+}
+
+.gerbera-2 { 
+    top: 12%; 
+    right: 8%; 
+    animation-delay: -8s;
+    transform: rotate(135deg);
+    opacity: 0.22;
+}
+
+.gerbera-3 { 
+    bottom: 15%; 
+    left: 3%; 
+    animation-delay: -16s;
+    transform: rotate(280deg);
+}
+
+.gerbera-4 { 
+    bottom: 8%; 
+    right: 10%; 
+    animation-delay: -12s;
+    transform: rotate(75deg);
+    opacity: 0.28;
+}
+
+.gerbera-5 { 
+    top: 48%; 
+    left: 2%; 
+    animation-delay: -20s;
+    transform: rotate(190deg);
+    opacity: 0.2;
+}
+
+.gerbera-6 { 
+    top: 58%; 
+    right: 4%; 
+    animation-delay: -4s;
+    transform: rotate(310deg);
+}
+
+/* === PÉTALOS === */
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: linear-gradient(135deg, var(--rose-light), var(--blush));
+    border-radius: 60% 0 60% 0;
+    opacity: 0.5;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* === CONTENEDOR === */
+.container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.screen {
+    display: none;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.5s ease;
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.7s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === INTRO === */
+.intro-content {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    padding: 55px 40px;
+    border-radius: 24px;
+    box-shadow: 
+        0 8px 32px rgba(212, 135, 156, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    color: var(--rose);
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 40px;
+    font-weight: 400;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* === BOTONES === */
+.btn-primary {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Quicksand', sans-serif;
+    box-shadow: 0 4px 16px rgba(212, 135, 156, 0.3);
+    position: relative;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(212, 135, 156, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary span {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-shine {
+    display: none;
+}
+
+/* === PREGUNTA === */
+.question-content {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    padding: 55px 40px;
+    border-radius: 24px;
+    box-shadow: 
+        0 8px 32px rgba(212, 135, 156, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.question {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--rose);
+    margin-bottom: 45px;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 18px;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    position: relative;
+    min-height: 65px;
+    padding-left: 20px;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
+    color: white;
+    border: none;
+    padding: 17px 55px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Quicksand', sans-serif;
+    box-shadow: 0 4px 16px rgba(212, 135, 156, 0.3);
+    position: relative;
+    z-index: 10;
+}
+
+.btn-yes:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 24px rgba(212, 135, 156, 0.4);
+}
+
+.btn-no {
+    background: rgba(200, 200, 200, 0.6);
+    backdrop-filter: blur(10px);
+    color: #666;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 14px 42px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Quicksand', sans-serif;
+    position: absolute;
+    left: 200px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.hint {
+    font-size: 0.98rem;
+    color: var(--text);
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* === CELEBRACIÓN === */
+.celebration-content {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    padding: 55px 40px;
+    border-radius: 24px;
+    box-shadow: 
+        0 8px 32px rgba(212, 135, 156, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    position: relative;
+    overflow: hidden;
+}
+
+.hearts-explosion {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart-particle {
+    position: absolute;
+    font-size: 1.6rem;
+    animation: explode 2s ease-out forwards;
+    filter: drop-shadow(0 2px 4px rgba(212, 135, 156, 0.3));
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(1) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+.celebration-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    font-weight: 600;
+    color: var(--rose);
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.celebration-text {
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* === PLANES === */
+.plans-content {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    padding: 55px 40px;
+    border-radius: 24px;
+    box-shadow: 
+        0 8px 32px rgba(212, 135, 156, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.plans-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--rose);
+    margin-bottom: 38px;
+}
+
+.plan-card {
+    background: linear-gradient(135deg, 
+        rgba(240, 196, 208, 0.25), 
+        rgba(250, 223, 224, 0.35));
+    padding: 32px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(240, 196, 208, 0.4);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 12px rgba(212, 135, 156, 0.08);
+}
+
+.plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(212, 135, 156, 0.2);
+}
+
+.plan-icon {
+    font-size: 2.8rem;
+    margin-bottom: 14px;
+}
+
+.plan-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--rose);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.plan-card p {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.plan-divider {
+    text-align: center;
+    margin: 12px 0;
+}
+
+.arrow-down {
+    font-size: 1.8rem;
+    color: var(--rose-light);
+}
+
+/* === FINAL === */
+.final-content {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    padding: 55px 40px;
+    border-radius: 24px;
+    box-shadow: 
+        0 8px 32px rgba(212, 135, 156, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.final-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--rose);
+    margin-bottom: 32px;
+}
+
+.wedding-card {
+    background: linear-gradient(135deg, 
+        rgba(240, 196, 208, 0.3), 
+        rgba(250, 223, 224, 0.4));
+    padding: 38px;
+    border-radius: 18px;
+    margin-bottom: 38px;
+    border: 1px solid rgba(240, 196, 208, 0.4);
+    box-shadow: 0 2px 12px rgba(212, 135, 156, 0.08);
+}
+
+.wedding-icon {
+    font-size: 2.8rem;
+    margin-bottom: 18px;
+}
+
+.wedding-text {
+    font-size: 1.08rem;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.wedding-highlight {
+    font-size: 1.2rem;
+    color: var(--rose);
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+}
+
+.final-message {
+    margin-top: 32px;
+}
+
+.final-message p {
+    font-size: 1.35rem;
+    color: var(--rose);
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--text);
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .title-main {
+        font-size: 3rem;
+    }
+
+    .question {
+        font-size: 1.85rem;
+    }
+
+    .btn-primary {
+        padding: 15px 42px;
+        font-size: 1rem;
+    }
+
+    .buttons-container {
+        padding-left: 10px;
+    }
+
+    .btn-yes {
+        padding: 16px 48px;
+        font-size: 1.15rem;
+    }
+
+    .btn-no {
+        padding: 13px 38px;
+        font-size: 1rem;
+        left: 180px;
+    }
+
+    .intro-content,
+    .question-content,
+    .celebration-content,
+    .plans-content,
+    .final-content {
+        padding: 45px 32px;
+    }
+
+    .gerbera {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-main {
+        font-size: 2.6rem;
+    }
+
+    .question {
+        font-size: 1.65rem;
+    }
+
+    .buttons-container {
+        padding-left: 5px;
+    }
+
+    .btn-yes {
+        padding: 15px 45px;
+        font-size: 1.1rem;
+    }
+
+    .btn-no {
+        left: 160px;
+    }
+
+    .gerbera {
+        width: 85px;
+        height: 85px;
+    }
+
+    .intro-content,
+    .question-content,
+    .celebration-content,
+    .plans-content,
+    .final-content {
+        padding: 40px 28px;
+    }
+
+    .plan-card,
+    .wedding-card {
+        padding: 28px;
+    }
+}

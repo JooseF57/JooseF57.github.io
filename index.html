@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Pelonas 💕</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Flores de fondo -->
+    <div class="flowers-background">
+        <div class="gerbera gerbera-1"></div>
+        <div class="gerbera gerbera-2"></div>
+        <div class="gerbera gerbera-3"></div>
+        <div class="gerbera gerbera-4"></div>
+        <div class="gerbera gerbera-5"></div>
+        <div class="gerbera gerbera-6"></div>
+    </div>
+
+    <!-- Pétalos cayendo -->
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        
+        <!-- Pantalla 1: Intro -->
+        <div class="screen active" id="screen1">
+            <div class="intro-content">
+                <h1 class="title-main">Pelonassss</h1>
+                <p class="subtitle">Ya me andabas regañando por no pedirte ser mi san valentin</p>
+                <button class="btn-primary" onclick="goToScreen(2)">
+                    <span>Continuar</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pantalla 2: La pregunta -->
+        <div class="screen" id="screen2">
+            <div class="question-content">
+                <h2 class="question">¿Quieres ser mi valentine? 💕</h2>
+                <div class="buttons-container">
+                    <button class="btn-yes" onclick="acceptProposal()">
+                        ¡Sí! 
+                    </button>
+                    <button class="btn-no" id="btnNo" onmouseover="moveButton()" ontouchstart="moveButton()">
+                        No 
+                    </button>
+                </div>
+                <p class="hint">Nomas que digas que no eh</p>
+            </div>
+        </div>
+
+        <!-- Pantalla 3: Celebración -->
+        <div class="screen" id="screen3">
+            <div class="celebration-content">
+                <div class="hearts-explosion" id="heartsExplosion"></div>
+                <h2 class="celebration-title">¡Sabía que dirías que sí! </h2>
+                <p class="celebration-text">Ahora déjame contarte bien que onda</p>
+                <button class="btn-primary" onclick="goToScreen(4)">
+                    <span>Ver planes</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pantalla 4: Los planes -->
+        <div class="screen" id="screen4">
+            <div class="plans-content">
+                <h2 class="plans-title"> 💕</h2>
+                
+                <div class="plan-card">
+                    <div class="plan-icon">⛪</div>
+                    <h3>Domingo - Misa</h3>
+                    <p>El domingo vamos a misa de las 10 de la mañana</p>
+                </div>
+
+                <div class="plan-divider">
+                    <div class="arrow-down">↓</div>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-icon">🍣</div>
+                    <h3>Después...</h3>
+                    <p>Nos lanzamos al Charlie´s para comer chuchi</p>
+                </div>
+
+                <button class="btn-primary" onclick="goToScreen(5)">
+                    <span>Porqueee...</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pantalla 5: Mención de la boda -->
+        <div class="screen" id="screen5">
+            <div class="final-content">
+                <h2 class="final-title">El Sábado tenemos la boda</h2>
+                
+                <div class="wedding-card">
+                    <div class="wedding-icon">💐</div>
+                    <p class="wedding-text">
+                        El día 14 solo podré darte unos detallitos porque 
+                        tenemos que ir con Diego
+                    </p>
+                    <p class="wedding-highlight">
+                        Ese dia te quiero guapetona y de azul como dijimos para combinar  😘
+                    </p>
+                </div>
+
+                <div class="final-message">
+                    <p>Te quiero muchooo, Pelonas 💕</p>
+                    <div class="signature">- Tu Valentine</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <audio id="bgMusic" loop autoplay>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
